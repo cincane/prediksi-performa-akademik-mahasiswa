@@ -1,0 +1,1723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Academic Status Prediction</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #e8ede6;
+        --bg2: #dfe6dc;
+        --surface: #eef2ec;
+        --surface2: #e4ebe1;
+        --border: #c8d4c4;
+        --border2: #b5c4b0;
+        --accent: #4a7c59;
+        --accent2: #5e9970;
+        --accent-light: #d4e6d0;
+        --accent-lighter: #e8f1e6;
+        --green: #2d7a4f;
+        --green-light: #c8e6d4;
+        --yellow: #b07d2e;
+        --yellow-light: #f0e2c0;
+        --red: #b84040;
+        --red-light: #f0d0d0;
+        --text: #253323;
+        --text2: #465c43;
+        --muted: #7a9178;
+        --heading: #1a2b18;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        min-height: 100vh;
+      }
+
+      /* ── Header ── */
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .header-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+
+        padding: 0.7rem 0;
+      }
+      /* .logo-badge { */
+      /* width: 42px; */
+      /* height: 42px; */
+      /* border-radius: 12px; */
+      /* flex-shrink: 0; */
+      /* background: var(--accent-light); */
+      /* border: 1px solid var(--border2); */
+      /* display: flex; */
+      /* align-items: center; */
+      /* justify-content: center; */
+      /* font-size: 1.2rem; */
+      /* } */
+      .header-text h1 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--heading);
+        line-height: 1.2;
+      }
+      .header-text p {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .model-chip {
+        margin-left: auto;
+        background: var(--accent-light);
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid var(--border2);
+        white-space: nowrap;
+        letter-spacing: 0.02em;
+      }
+
+      /* ── Main ── */
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem 5rem;
+      }
+
+      .section-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.45rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .section-label::before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+      .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--heading);
+        margin-bottom: 0.4rem;
+        letter-spacing: -0.02em;
+      }
+      .section-desc {
+        font-size: 0.875rem;
+        color: var(--text2);
+        line-height: 1.65;
+        max-width: 700px;
+      }
+
+      /* ── Form card ── */
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--accent-light);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 1.25rem;
+      }
+      .form-card-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text2);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .form-card-title .card-icon {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+      }
+
+      /* ── Form grid ── */
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+      .form-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+      .form-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+      }
+      .col-span-2 {
+        grid-column: span 2;
+      }
+      .col-span-3 {
+        grid-column: span 3;
+      }
+      .col-span-full {
+        grid-column: 1 / -1;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .field label {
+        font-size: 0.77rem;
+        font-weight: 600;
+        color: var(--text2);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .rank-dot {
+        background: var(--accent-light);
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.6rem;
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .rank-dot.top {
+        background: var(--accent);
+        color: #fff;
+      }
+      .field input[type="number"],
+      .field select {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 0.7rem 1rem;
+        transition:
+          border 0.15s,
+          box-shadow 0.15s,
+          background 0.15s;
+        width: 100%;
+      }
+      .field select {
+        cursor: pointer;
+      }
+      .field input:hover,
+      .field select:hover {
+        border-color: var(--border2);
+        background: var(--surface);
+      }
+      .field input:focus,
+      .field select:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: var(--surface);
+        box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.15);
+      }
+      .field .hint {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-top: 0.05rem;
+        line-height: 1.4;
+      }
+
+      /* info badge */
+      .top-badge {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.6rem;
+        font-weight: 700;
+        padding: 0.1rem 0.4rem;
+        border-radius: 4px;
+        margin-left: 0.25rem;
+        letter-spacing: 0.04em;
+        vertical-align: middle;
+      }
+
+      /* ── Submit area ── */
+      .submit-area {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .btn-predict {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 0.8rem 2rem;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          transform 0.1s,
+          box-shadow 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 2px 10px rgba(74, 124, 89, 0.3);
+      }
+      .btn-predict:hover {
+        background: #3d6b4a;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 18px rgba(74, 124, 89, 0.4);
+      }
+      .btn-predict:active {
+        transform: translateY(0);
+      }
+      .btn-predict.loading {
+        opacity: 0.75;
+        pointer-events: none;
+      }
+      .btn-reset {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--text2);
+        border-radius: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.86rem;
+        font-weight: 500;
+        padding: 0.8rem 1.4rem;
+        cursor: pointer;
+        transition:
+          border 0.15s,
+          color 0.15s,
+          background 0.15s;
+      }
+      .btn-reset:hover {
+        border-color: var(--border2);
+        color: var(--text);
+        background: var(--surface2);
+      }
+      .submit-note {
+        margin-left: auto;
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-align: right;
+        line-height: 1.5;
+      }
+      .submit-note strong {
+        color: var(--text2);
+        display: block;
+      }
+
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #fff;
+        animation: spin 0.65s linear infinite;
+        display: none;
+        flex-shrink: 0;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-box {
+        background: var(--red-light);
+        border: 1px solid #d4a0a0;
+        border-radius: 10px;
+        padding: 0.85rem 1.1rem;
+        color: #7a2a2a;
+        font-size: 0.84rem;
+        display: none;
+        margin-top: 1rem;
+      }
+
+      /* ── Result ── */
+      #result-panel {
+        margin-top: 1.75rem;
+        display: none;
+        animation: fadeUp 0.35s ease;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .result-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .result-header {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.5rem 1.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .result-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+      .result-icon.dropout {
+        background: var(--red-light);
+        border: 1px solid #d4a0a0;
+      }
+      .result-icon.graduate {
+        background: var(--green-light);
+        border: 1px solid #a0cdb8;
+      }
+      .result-icon.enrolled {
+        background: var(--yellow-light);
+        border: 1px solid #d4b87a;
+      }
+      .result-label-sm {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.25rem;
+      }
+      .result-value {
+        font-size: 1.65rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .result-value.dropout {
+        color: var(--red);
+      }
+      .result-value.graduate {
+        color: var(--green);
+      }
+      .result-value.enrolled {
+        color: var(--yellow);
+      }
+      .result-conf {
+        margin-left: auto;
+        text-align: right;
+      }
+      .conf-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.25rem;
+      }
+      .conf-value {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--heading);
+      }
+      .result-body {
+        padding: 1.5rem 1.75rem;
+      }
+      .proba-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+      }
+      .proba-bars {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .proba-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .proba-name {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text2);
+        width: 88px;
+        flex-shrink: 0;
+      }
+      .proba-track {
+        flex: 1;
+        height: 8px;
+        border-radius: 6px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+      .proba-fill {
+        height: 100%;
+        border-radius: 6px;
+        transition: width 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .proba-fill.dropout {
+        background: var(--red);
+      }
+      .proba-fill.graduate {
+        background: var(--green);
+      }
+      .proba-fill.enrolled {
+        background: var(--yellow);
+      }
+      .proba-pct {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text);
+        width: 46px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        border-radius: 999px;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        margin-top: 0.4rem;
+      }
+      .status-pill.dropout {
+        background: var(--red-light);
+        color: #7a2a2a;
+      }
+      .status-pill.graduate {
+        background: var(--green-light);
+        color: #1a5235;
+      }
+      .status-pill.enrolled {
+        background: var(--yellow-light);
+        color: #7a5010;
+      }
+      .status-pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      /* --- Logo Image Styles --- */
+      /* --- Clean Logo --- */
+      /* --- Bigger Clean Logo --- */
+      .logo-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 120px;
+        height: 52px;
+
+        flex-shrink: 0;
+      }
+
+      .logo-img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+
+        transform: scale(1.5);
+
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+      }
+
+      /* .logo-img:hover {
+        transform: scale(1.05);
+      } */
+
+      @media (max-width: 800px) {
+        .form-grid,
+        .form-grid-3,
+        .form-grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .col-span-2,
+        .col-span-3,
+        .col-span-full {
+          grid-column: span 1;
+        }
+        .submit-area {
+          flex-wrap: wrap;
+        }
+        .submit-note {
+          margin-left: 0;
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <!-- Logo -->
+        <div class="logo-badge">
+          <img
+            src="{{ url_for('static', filename='logo.png') }}"
+            alt="Logo"
+            class="logo-img"
+          />
+        </div>
+
+        <!-- Text -->
+        <div class="header-text">
+          <h1>Student Academic Status Prediction</h1>
+        </div>
+
+        <!-- Model -->
+        <span class="model-chip">LightGBM</span>
+      </div>
+    </header>
+
+    <main>
+      <div style="margin-bottom: 2rem">
+        <div class="section-label">Model Implementation</div>
+        <h2 class="section-title">Prediction Form — 36 Complete Features</h2>
+        <p class="section-desc">
+          Fill in all <strong>36 features</strong> below to obtain a prediction
+          of the student's academic status.
+        </p>
+      </div>
+
+      <form id="predict-form">
+        <!-- ═══════════════════════════════════════════════════════
+         SECTION 1: Enrollment Data
+    ═══════════════════════════════════════════════════════ -->
+        <div class="form-card">
+          <div
+            class="form-card-title"
+            style="font-weight: bold; color: var(--heading); font-size: 0.9rem"
+          >
+            Enrollment Data
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label>Marital Status</label>
+              <select name="Marital status">
+                <option value="1" selected>1 – Single</option>
+                <option value="2">2 – Married</option>
+                <option value="3">3 – Widower</option>
+                <option value="4">4 – Divorced</option>
+                <option value="5">5 – Facto Union</option>
+                <option value="6">6 – Legally Separated</option>
+              </select>
+              <span class="hint">Marital status at enrollment</span>
+            </div>
+
+            <div class="field">
+              <label>Application Mode</label>
+              <select name="Application mode">
+                <option value="1">1 – 1st phase – general contingent</option>
+                <option value="2">2 – Ordinance No. 612/93 (over 23)</option>
+                <option value="5">
+                  5 – 1st phase – special contingent (Azores)
+                </option>
+                <option value="7">7 – Holders of other higher courses</option>
+                <option value="10">
+                  10 – Ordinance No. 854-B/99 (International)
+                </option>
+                <option value="15">
+                  15 – International student (bachelor)
+                </option>
+                <option value="16">
+                  16 – 1st phase – special contingent (Madeira)
+                </option>
+                <option value="17" selected>
+                  17 – 2nd phase – general contingent
+                </option>
+                <option value="18">18 – 3rd phase – general contingent</option>
+                <option value="26">26 – Ordinance No. 533-A/99 (other)</option>
+                <option value="27">
+                  27 – Ordinance No. 533-A/99 (other) – B
+                </option>
+                <option value="39">39 – Over 23 years old</option>
+                <option value="42">42 – Transfer</option>
+                <option value="43">43 – Change of course</option>
+                <option value="44">
+                  44 – Technological specialization diploma holders
+                </option>
+                <option value="51">51 – Change of institution/course</option>
+                <option value="53">53 – Short cycle diploma holders</option>
+                <option value="57">
+                  57 – Change of institution/course (International)
+                </option>
+              </select>
+              <span class="hint"
+                >Method/pathway used to apply to higher education</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Application Order</label>
+              <input
+                type="number"
+                name="Application order"
+                placeholder="0 – 9"
+                min="0"
+                max="9"
+                value="1"
+                required
+              />
+              <span class="hint"
+                >Order of course preference (0 = first choice, 9 = last
+                choice)</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Course</label>
+              <select name="Course">
+                <option value="33">33 – Biofuel Production Technologies</option>
+                <option value="171">
+                  171 – Animation and Multimedia Design
+                </option>
+                <option value="8014">
+                  8014 – Social Service (evening attendance)
+                </option>
+                <option value="9003">9003 – Agronomy</option>
+                <option value="9070">9070 – Communication Design</option>
+                <option value="9085">9085 – Veterinary Nursing</option>
+                <option value="9119">9119 – Informatics Engineering</option>
+                <option value="9130">9130 – Equinculture</option>
+                <option value="9147">9147 – Management</option>
+                <option value="9238">9238 – Social Service</option>
+                <option value="9254">9254 – Tourism</option>
+                <option value="9500">9500 – Nursing</option>
+                <option value="9556">9556 – Oral Hygiene</option>
+                <option value="9670">
+                  9670 – Advertising and Marketing Management
+                </option>
+                <option value="9773">
+                  9773 – Journalism and Communication
+                </option>
+                <option value="9853">9853 – Basic Education</option>
+                <option value="9991" selected>
+                  9991 – Management (evening attendance)
+                </option>
+              </select>
+              <span class="hint">Degree program enrolled by the student</span>
+            </div>
+
+            <div class="field">
+              <label>Daytime/Evening Attendance</label>
+              <select name="Daytime/evening attendance">
+                <option value="1" selected>1 – Daytime</option>
+                <option value="0">0 – Evening</option>
+              </select>
+              <span class="hint"
+                >Whether the student attends day or evening classes</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Previous Qualification</label>
+              <select name="Previous qualification">
+                <option value="1" selected>1 – Secondary Education</option>
+                <option value="2">
+                  2 – Higher Education – Bachelor's Degree
+                </option>
+                <option value="3">3 – Higher Education – Degree</option>
+                <option value="4">4 – Higher Education – Master's</option>
+                <option value="5">5 – Higher Education – Doctorate</option>
+                <option value="6">6 – Frequency of Higher Education</option>
+                <option value="9">
+                  9 – 12th Year of Schooling – Not Completed
+                </option>
+                <option value="10">
+                  10 – 11th Year of Schooling – Not Completed
+                </option>
+                <option value="12">12 – Other – 11th Year of Schooling</option>
+                <option value="14">14 – 10th Year of Schooling</option>
+                <option value="15">
+                  15 – 10th Year of Schooling – Not Completed
+                </option>
+                <option value="19">
+                  19 – Basic Education 3rd Cycle (9th/10th/11th Year)
+                </option>
+                <option value="38">
+                  38 – Basic Education 2nd Cycle (6th/7th/8th Year)
+                </option>
+                <option value="39">
+                  39 – Technological Specialization Course
+                </option>
+                <option value="40">
+                  40 – Higher Education – Degree (1st Cycle)
+                </option>
+                <option value="42">
+                  42 – Professional Higher Technical Course
+                </option>
+                <option value="43">
+                  43 – Higher Education – Master (2nd Cycle)
+                </option>
+              </select>
+              <span class="hint"
+                >Highest level of education completed before enrolling</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+         SECTION 2: Initial Grades & Academic Information
+    ═══════════════════════════════════════════════════════ -->
+        <div class="form-card">
+          <div
+            class="form-card-title"
+            style="font-weight: bold; color: var(--heading); font-size: 0.9rem"
+          >
+            Initial Grades &amp; Academic Information
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Admission Grade</label>
+              <input
+                type="number"
+                name="Admission grade"
+                placeholder="0 – 200"
+                step="0.01"
+                value="127.3"
+                required
+              />
+              <span class="hint">Grade at the time of enrollment (0–200)</span>
+            </div>
+
+            <div class="field">
+              <label>Previous Qualification (Grade)</label>
+              <input
+                type="number"
+                name="Previous qualification (grade)"
+                placeholder="0 – 200"
+                step="0.01"
+                value="122.0"
+                required
+              />
+              <span class="hint"
+                >Grade of highest qualification obtained prior to enrollment
+                (0–200)</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Nationality</label>
+              <select name="Nacionality">
+                <option value="1" selected>1 – Portuguese</option>
+                <option value="2">2 – German</option>
+                <option value="6">6 – Spanish</option>
+                <option value="11">11 – Italian</option>
+                <option value="13">13 – Dutch</option>
+                <option value="14">14 – English</option>
+                <option value="17">17 – Lithuanian</option>
+                <option value="21">21 – Angolan</option>
+                <option value="22">22 – Cape Verdean</option>
+                <option value="24">24 – Guinean</option>
+                <option value="25">25 – Mozambican</option>
+                <option value="26">26 – Santomean</option>
+                <option value="32">32 – Turkish</option>
+                <option value="41">41 – Brazilian</option>
+                <option value="62">62 – Romanian</option>
+                <option value="100">100 – Moldovan</option>
+                <option value="101">101 – Mexican</option>
+                <option value="103">103 – Ukrainian</option>
+                <option value="105">105 – Russian</option>
+                <option value="108">108 – Cuban</option>
+                <option value="109">109 – Colombian</option>
+              </select>
+              <span class="hint">Student's nationality</span>
+            </div>
+
+            <div class="field">
+              <label>International Student</label>
+              <select name="International">
+                <option value="0" selected>0 – No</option>
+                <option value="1">1 – Yes</option>
+              </select>
+              <span class="hint"
+                >Whether the student is an international student</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+         SECTION 3: Parents' Background
+    ═══════════════════════════════════════════════════════ -->
+        <div class="form-card">
+          <div
+            class="form-card-title"
+            style="font-weight: bold; color: var(--heading); font-size: 0.9rem"
+          >
+            Parents' Background
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Mother's Qualification</label>
+              <select name="Mother's qualification">
+                <option value="1">
+                  1 – Secondary Education – 12th Year or Equiv.
+                </option>
+                <option value="2">
+                  2 – Higher Education – Bachelor's Degree
+                </option>
+                <option value="3">3 – Higher Education – Degree</option>
+                <option value="4">4 – Higher Education – Master's</option>
+                <option value="5">5 – Higher Education – Doctorate</option>
+                <option value="6">6 – Frequency of Higher Education</option>
+                <option value="9">9 – 12th Year – Not Completed</option>
+                <option value="10">10 – 11th Year – Not Completed</option>
+                <option value="11">11 – 7th Year (Old)</option>
+                <option value="12">12 – Other – 11th Year</option>
+                <option value="14">14 – 10th Year</option>
+                <option value="18">18 – General Commerce Course</option>
+                <option value="19">
+                  19 – Basic Education 3rd Cycle (9th/10th/11th Year)
+                </option>
+                <option value="22" selected>
+                  22 – Basic Education 2nd Cycle (6th/7th/8th Year)
+                </option>
+                <option value="26">26 – Unknown</option>
+                <option value="27">27 – Can't Read or Write</option>
+                <option value="29">
+                  29 – Can Read Without Having 4th Year
+                </option>
+                <option value="30">
+                  30 – Basic Education 1st Cycle (4th/5th Year)
+                </option>
+                <option value="34">34 – Preparatory Sciences</option>
+                <option value="35">35 – Supplementary Studies</option>
+                <option value="36">
+                  36 – Technological Specialization Course
+                </option>
+                <option value="37">
+                  37 – Higher Education – Degree (1st Cycle)
+                </option>
+                <option value="38">
+                  38 – Specialized Higher Studies Course
+                </option>
+                <option value="39">
+                  39 – Professional Higher Technical Course
+                </option>
+                <option value="40">
+                  40 – Higher Education – Master (2nd Cycle)
+                </option>
+                <option value="41">
+                  41 – Higher Education – Doctorate (3rd Cycle)
+                </option>
+                <option value="42">
+                  42 – Basic Education 3rd Cycle (not completed)
+                </option>
+                <option value="43">
+                  43 – Basic Education 2nd Cycle (not completed)
+                </option>
+                <option value="44">
+                  44 – Basic Education 1st Cycle (not completed)
+                </option>
+              </select>
+              <span class="hint"
+                >Highest level of education completed by the student's
+                mother</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Father's Qualification</label>
+              <select name="Father's qualification">
+                <option value="1">
+                  1 – Secondary Education – 12th Year or Equiv.
+                </option>
+                <option value="2">
+                  2 – Higher Education – Bachelor's Degree
+                </option>
+                <option value="3">3 – Higher Education – Degree</option>
+                <option value="4">4 – Higher Education – Master's</option>
+                <option value="5">5 – Higher Education – Doctorate</option>
+                <option value="6">6 – Frequency of Higher Education</option>
+                <option value="9">9 – 12th Year – Not Completed</option>
+                <option value="10">10 – 11th Year – Not Completed</option>
+                <option value="11">11 – 7th Year (Old)</option>
+                <option value="12">12 – Other – 11th Year</option>
+                <option value="14">14 – 10th Year</option>
+                <option value="18">18 – General Commerce Course</option>
+                <option value="19">
+                  19 – Basic Education 3rd Cycle (9th/10th/11th Year)
+                </option>
+                <option value="22" selected>
+                  22 – Basic Education 2nd Cycle (6th/7th/8th Year)
+                </option>
+                <option value="26">26 – Unknown</option>
+                <option value="27">27 – Can't Read or Write</option>
+                <option value="29">
+                  29 – Can Read Without Having 4th Year
+                </option>
+                <option value="30">
+                  30 – Basic Education 1st Cycle (4th/5th Year)
+                </option>
+                <option value="34">34 – Preparatory Sciences</option>
+                <option value="35">35 – Supplementary Studies</option>
+                <option value="36">
+                  36 – Technological Specialization Course
+                </option>
+                <option value="37">
+                  37 – Higher Education – Degree (1st Cycle)
+                </option>
+                <option value="38">
+                  38 – Specialized Higher Studies Course
+                </option>
+                <option value="39">
+                  39 – Professional Higher Technical Course
+                </option>
+                <option value="40">
+                  40 – Higher Education – Master (2nd Cycle)
+                </option>
+                <option value="41">
+                  41 – Higher Education – Doctorate (3rd Cycle)
+                </option>
+                <option value="42">
+                  42 – Basic Education 3rd Cycle (not completed)
+                </option>
+                <option value="43">
+                  43 – Basic Education 2nd Cycle (not completed)
+                </option>
+                <option value="44">
+                  44 – Basic Education 1st Cycle (not completed)
+                </option>
+              </select>
+              <span class="hint"
+                >Highest level of education completed by the student's
+                father</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Mother's Occupation</label>
+              <select name="Mother's occupation">
+                <option value="0">0 – Student</option>
+                <option value="1">
+                  1 – Representatives of Legislative Power &amp; Executive
+                  Bodies
+                </option>
+                <option value="2">
+                  2 – Specialists in Intellectual &amp; Scientific Activities
+                </option>
+                <option value="3">
+                  3 – Intermediate Level Technicians &amp; Professions
+                </option>
+                <option value="4" selected>4 – Administrative Staff</option>
+                <option value="5">
+                  5 – Personal Services, Security &amp; Safety Workers, Sellers
+                </option>
+                <option value="6">
+                  6 – Farmers &amp; Skilled Workers in Agriculture, Fisheries
+                  &amp; Forestry
+                </option>
+                <option value="7">
+                  7 – Skilled Workers in Industry, Construction &amp; Craftsmen
+                </option>
+                <option value="8">
+                  8 – Installation &amp; Machine Operators &amp; Assembly
+                  Workers
+                </option>
+                <option value="9">9 – Unskilled Workers</option>
+                <option value="10">10 – Armed Forces Professions</option>
+                <option value="90">90 – Other Situation</option>
+                <option value="99">99 – (blank)</option>
+                <option value="122">122 – Health Professionals</option>
+                <option value="123">123 – Teachers</option>
+                <option value="125">125 – ICT Specialists</option>
+                <option value="131">
+                  131 – Intermediate Level Science &amp; Engineering Technicians
+                </option>
+                <option value="132">
+                  132 – Technicians &amp; Professionals in Legal, Social &amp;
+                  Cultural Areas
+                </option>
+                <option value="134">
+                  134 – Information &amp; Communication Technicians
+                </option>
+                <option value="141">
+                  141 – Office Workers &amp; Secretaries
+                </option>
+                <option value="143">
+                  143 – Data, Accounting &amp; Other Administrative Support
+                </option>
+                <option value="144">
+                  144 – Other Administrative Support Staff
+                </option>
+                <option value="151">151 – Personal Service Workers</option>
+                <option value="152">152 – Sellers</option>
+                <option value="153">
+                  153 – Personal Care Workers &amp; Related
+                </option>
+                <option value="171">171 – Skilled Construction Workers</option>
+                <option value="173">
+                  173 – Skilled Workers in Printing, Precision, Jewellery
+                </option>
+                <option value="175">
+                  175 – Workers in Food Processing, Woodworking, Clothing
+                </option>
+                <option value="191">191 – Cleaning Workers</option>
+                <option value="192">
+                  192 – Unskilled Agricultural, Animal Production Workers
+                </option>
+                <option value="193">
+                  193 – Unskilled Workers in Industry, Construction &amp;
+                  Transport
+                </option>
+                <option value="194">194 – Meal Preparation Assistants</option>
+              </select>
+              <span class="hint">Occupation of the student's mother</span>
+            </div>
+
+            <div class="field">
+              <label>Father's Occupation</label>
+              <select name="Father's occupation">
+                <option value="0">0 – Student</option>
+                <option value="1">
+                  1 – Representatives of Legislative Power &amp; Executive
+                  Bodies
+                </option>
+                <option value="2">
+                  2 – Specialists in Intellectual &amp; Scientific Activities
+                </option>
+                <option value="3">
+                  3 – Intermediate Level Technicians &amp; Professions
+                </option>
+                <option value="4">4 – Administrative Staff</option>
+                <option value="5">
+                  5 – Personal Services, Security &amp; Safety Workers, Sellers
+                </option>
+                <option value="6">
+                  6 – Farmers &amp; Skilled Workers in Agriculture, Fisheries
+                  &amp; Forestry
+                </option>
+                <option value="7">
+                  7 – Skilled Workers in Industry, Construction &amp; Craftsmen
+                </option>
+                <option value="8">
+                  8 – Installation &amp; Machine Operators &amp; Assembly
+                  Workers
+                </option>
+                <option value="9" selected>9 – Unskilled Workers</option>
+                <option value="10">10 – Armed Forces Professions</option>
+                <option value="90">90 – Other Situation</option>
+                <option value="99">99 – (blank)</option>
+                <option value="101">101 – Armed Forces Officers</option>
+                <option value="102">102 – Armed Forces Sergeants</option>
+                <option value="103">103 – Other Armed Forces Personnel</option>
+                <option value="112">
+                  112 – Directors of Administrative &amp; Commercial Services
+                </option>
+                <option value="114">
+                  114 – Hotel, Catering, Trade &amp; Other Services Directors
+                </option>
+                <option value="121">
+                  121 – Specialists in Physical Sciences, Mathematics &amp;
+                  Engineering
+                </option>
+                <option value="122">122 – Health Professionals</option>
+                <option value="123">123 – Teachers</option>
+                <option value="124">
+                  124 – Finance, Accounting &amp; Administrative Specialists
+                </option>
+                <option value="131">
+                  131 – Intermediate Level Science &amp; Engineering Technicians
+                </option>
+                <option value="132">
+                  132 – Technicians &amp; Professionals in Legal, Social &amp;
+                  Cultural Areas
+                </option>
+                <option value="134">
+                  134 – Information &amp; Communication Technicians
+                </option>
+                <option value="141">
+                  141 – Office Workers &amp; Secretaries
+                </option>
+                <option value="143">
+                  143 – Data, Accounting &amp; Other Administrative Support
+                </option>
+                <option value="144">
+                  144 – Other Administrative Support Staff
+                </option>
+                <option value="151">151 – Personal Service Workers</option>
+                <option value="161">
+                  161 – Skilled Farmers &amp; Agricultural Workers
+                </option>
+                <option value="163">
+                  163 – Subsistence Farmers, Fishermen, Hunters &amp; Gatherers
+                </option>
+                <option value="171">
+                  171 – Skilled Construction &amp; Mining Workers
+                </option>
+                <option value="172">
+                  172 – Skilled Metal, Machinery &amp; Related Workers
+                </option>
+                <option value="174">174 – Skilled Electrical Workers</option>
+                <option value="175">
+                  175 – Workers in Food Processing, Woodworking, Clothing
+                </option>
+                <option value="181">
+                  181 – Fixed Plant &amp; Machine Operators
+                </option>
+                <option value="182">182 – Assembly Workers</option>
+                <option value="183">
+                  183 – Vehicle Drivers &amp; Mobile Plant Operators
+                </option>
+                <option value="192">
+                  192 – Unskilled Agricultural, Animal Production Workers
+                </option>
+                <option value="193">
+                  193 – Unskilled Workers in Industry, Construction &amp;
+                  Transport
+                </option>
+                <option value="194">194 – Meal Preparation Assistants</option>
+                <option value="195">195 – Street Vendors &amp; Related</option>
+              </select>
+              <span class="hint">Occupation of the student's father</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+         SECTION 4: Student Personal Data
+    ═══════════════════════════════════════════════════════ -->
+        <div class="form-card">
+          <div
+            class="form-card-title"
+            style="font-weight: bold; color: var(--heading); font-size: 0.9rem"
+          >
+            Student Personal Data
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label>Age at Enrollment</label>
+              <input
+                type="number"
+                name="Age at enrollment"
+                placeholder="15 – 70"
+                min="15"
+                max="70"
+                value="20"
+                required
+              />
+              <span class="hint">Student's age at first enrollment</span>
+            </div>
+
+            <div class="field">
+              <label>Gender</label>
+              <select name="Gender">
+                <option value="1">1 – Male</option>
+                <option value="0" selected>0 – Female</option>
+              </select>
+              <span class="hint">Student's gender</span>
+            </div>
+
+            <div class="field">
+              <label>Displaced</label>
+              <select name="Displaced">
+                <option value="0" selected>0 – No</option>
+                <option value="1">1 – Yes (displaced from home region)</option>
+              </select>
+              <span class="hint"
+                >Whether the student is displaced from their home region</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Educational Special Needs</label>
+              <select name="Educational special needs">
+                <option value="0" selected>0 – No</option>
+                <option value="1">1 – Yes</option>
+              </select>
+              <span class="hint"
+                >Whether the student has special educational needs</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Debtor</label>
+              <select name="Debtor">
+                <option value="0" selected>0 – No</option>
+                <option value="1">1 – Yes (has outstanding debt)</option>
+              </select>
+              <span class="hint"
+                >Whether the student has any outstanding debt to the
+                institution</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Tuition Fees Up to Date</label>
+              <select name="Tuition fees up to date">
+                <option value="1" selected>1 – Yes (fees paid on time)</option>
+                <option value="0">0 – No (fees overdue)</option>
+              </select>
+              <span class="hint"
+                >Whether the student's tuition fees are paid up to date</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Scholarship Holder</label>
+              <select name="Scholarship holder">
+                <option value="0" selected>0 – No</option>
+                <option value="1">1 – Yes</option>
+              </select>
+              <span class="hint">Whether the student holds a scholarship</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+         SECTION 5: 1st Semester Performance
+    ═══════════════════════════════════════════════════════ -->
+        <div class="form-card">
+          <div
+            class="form-card-title"
+            style="font-weight: bold; color: var(--heading); font-size: 0.9rem"
+          >
+            1st Semester Performance
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label>Curricular Units 1st Sem (Grade)</label>
+              <input
+                type="number"
+                name="Curricular units 1st sem (grade)"
+                placeholder="0 – 20"
+                step="0.01"
+                value="14.0"
+                required
+              />
+              <span class="hint"
+                >Average grade of 1st semester curricular units (0–20)</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 1st Sem (Approved)</label>
+              <input
+                type="number"
+                name="Curricular units 1st sem (approved)"
+                placeholder="0 – 26"
+                min="0"
+                value="6"
+                required
+              />
+              <span class="hint"
+                >Number of 1st semester curricular units passed</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 1st Sem (Evaluations)</label>
+              <input
+                type="number"
+                name="Curricular units 1st sem (evaluations)"
+                placeholder="0 – 45"
+                min="0"
+                value="6"
+                required
+              />
+              <span class="hint">Number of 1st semester evaluations taken</span>
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 1st Sem (Enrolled)</label>
+              <input
+                type="number"
+                name="Curricular units 1st sem (enrolled)"
+                placeholder="0 – 26"
+                min="0"
+                value="6"
+                required
+              />
+              <span class="hint"
+                >Number of curricular units enrolled in 1st semester</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 1st Sem (Credited)</label>
+              <input
+                type="number"
+                name="Curricular units 1st sem (credited)"
+                placeholder="0 – 20"
+                min="0"
+                value="0"
+                required
+              />
+              <span class="hint"
+                >Number of 1st semester credited units (credit transfer)</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 1st Sem (Without Evaluations)</label>
+              <input
+                type="number"
+                name="Curricular units 1st sem (without evaluations)"
+                placeholder="0 – 12"
+                min="0"
+                value="0"
+                required
+              />
+              <span class="hint"
+                >Number of 1st semester units taken without evaluation</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+         SECTION 6: 2nd Semester Performance
+    ═══════════════════════════════════════════════════════ -->
+        <div class="form-card">
+          <div
+            class="form-card-title"
+            style="font-weight: bold; color: var(--heading); font-size: 0.9rem"
+          >
+            2nd Semester Performance
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label>Curricular Units 2nd Sem (Grade)</label>
+              <input
+                type="number"
+                name="Curricular units 2nd sem (grade)"
+                placeholder="0 – 20"
+                step="0.01"
+                value="13.67"
+                required
+              />
+              <span class="hint"
+                >Average grade of 2nd semester curricular units (0–20)</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 2nd Sem (Approved)</label>
+              <input
+                type="number"
+                name="Curricular units 2nd sem (approved)"
+                placeholder="0 – 23"
+                min="0"
+                value="6"
+                required
+              />
+              <span class="hint"
+                >Number of 2nd semester curricular units passed</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 2nd Sem (Evaluations)</label>
+              <input
+                type="number"
+                name="Curricular units 2nd sem (evaluations)"
+                placeholder="0 – 33"
+                min="0"
+                value="6"
+                required
+              />
+              <span class="hint">Number of 2nd semester evaluations taken</span>
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 2nd Sem (Enrolled)</label>
+              <input
+                type="number"
+                name="Curricular units 2nd sem (enrolled)"
+                placeholder="0 – 23"
+                min="0"
+                value="6"
+                required
+              />
+              <span class="hint"
+                >Number of curricular units enrolled in 2nd semester</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 2nd Sem (Credited)</label>
+              <input
+                type="number"
+                name="Curricular units 2nd sem (credited)"
+                placeholder="0 – 19"
+                min="0"
+                value="0"
+                required
+              />
+              <span class="hint"
+                >Number of 2nd semester credited units (credit transfer)</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Curricular Units 2nd Sem (Without Evaluations)</label>
+              <input
+                type="number"
+                name="Curricular units 2nd sem (without evaluations)"
+                placeholder="0 – 12"
+                min="0"
+                value="0"
+                required
+              />
+              <span class="hint"
+                >Number of 2nd semester units taken without evaluation</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+         SECTION 7: Macroeconomic Indicators
+    ═══════════════════════════════════════════════════════ -->
+        <div class="form-card" style="margin-bottom: 1.5rem">
+          <div
+            class="form-card-title"
+            style="font-weight: bold; color: var(--heading); font-size: 0.9rem"
+          >
+            Macroeconomic Indicators
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label>Unemployment Rate (%)</label>
+              <input
+                type="number"
+                name="Unemployment rate"
+                placeholder="e.g. 10.8"
+                step="0.1"
+                value="10.8"
+                required
+              />
+              <span class="hint"
+                >National unemployment rate at the time of student
+                enrollment</span
+              >
+            </div>
+
+            <div class="field">
+              <label>Inflation Rate (%)</label>
+              <input
+                type="number"
+                name="Inflation rate"
+                placeholder="e.g. 1.4"
+                step="0.01"
+                value="1.4"
+                required
+              />
+              <span class="hint"
+                >National inflation rate during the relevant period</span
+              >
+            </div>
+
+            <div class="field">
+              <label>GDP</label>
+              <input
+                type="number"
+                name="GDP"
+                placeholder="e.g. 1.74"
+                step="0.01"
+                value="1.74"
+                required
+              />
+              <span class="hint">GDP growth during the relevant period</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-area">
+          <button type="submit" class="btn-predict" id="btn-submit">
+            <span id="btn-text">Predict Now</span>
+            <div class="spinner" id="spinner"></div>
+          </button>
+          <button type="button" class="btn-reset" onclick="resetForm()">
+            ↺ Reset Form
+          </button>
+          <div class="submit-note">
+            <strong>Model: LightGBM</strong>
+            36 Complete Features
+          </div>
+        </div>
+
+        <div class="error-box" id="error-box"></div>
+      </form>
+
+      <!-- Result Panel -->
+      <div id="result-panel">
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-icon" id="res-icon"></div>
+            <div>
+              <div class="result-label-sm">Predicted Status</div>
+              <div class="result-value" id="res-label"></div>
+              <div class="status-pill" id="res-pill"></div>
+            </div>
+            <div class="result-conf">
+              <div class="conf-label">Confidence</div>
+              <div class="conf-value" id="res-conf"></div>
+            </div>
+          </div>
+          <div class="result-body">
+            <div class="proba-title">Probability Distribution per Class</div>
+            <div class="proba-bars" id="proba-bars"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const classMap = {
+        Dropout: { cls: "dropout", emoji: "⚠️", label: "At Risk of Dropout" },
+        Graduate: { cls: "graduate", emoji: "🎓", label: "Graduate" },
+        Enrolled: { cls: "enrolled", emoji: "📘", label: "Currently Enrolled" },
+      };
+
+      document
+        .getElementById("predict-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("btn-submit");
+          const spinner = document.getElementById("spinner");
+          const btnText = document.getElementById("btn-text");
+          const errBox = document.getElementById("error-box");
+          btn.classList.add("loading");
+          spinner.style.display = "block";
+          btnText.textContent = "Processing...";
+          errBox.style.display = "none";
+          document.getElementById("result-panel").style.display = "none";
+
+          const formData = new FormData(e.target);
+          const data = {};
+          for (let [k, v] of formData.entries()) {
+            // Send as string for categorical fields (backend handles conversion)
+            data[k] = v;
+          }
+
+          try {
+            const res = await fetch("/predict", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            const json = await res.json();
+            if (!json.success) throw new Error(json.error);
+            renderResult(json);
+          } catch (err) {
+            errBox.textContent = "Error: " + err.message;
+            errBox.style.display = "block";
+          } finally {
+            btn.classList.remove("loading");
+            spinner.style.display = "none";
+            btnText.textContent = "Predict Now";
+          }
+        });
+
+      function renderResult({ prediction, probabilities, confidence }) {
+        const info = classMap[prediction] || {
+          cls: "enrolled",
+          emoji: "📊",
+          label: prediction,
+        };
+        document.getElementById("res-icon").className =
+          `result-icon ${info.cls}`;
+        document.getElementById("res-icon").textContent = info.emoji;
+        const resLabel = document.getElementById("res-label");
+        resLabel.className = `result-value ${info.cls}`;
+        resLabel.textContent = prediction;
+        const pill = document.getElementById("res-pill");
+        pill.className = `status-pill ${info.cls}`;
+        pill.textContent = info.label;
+        document.getElementById("res-conf").textContent =
+          confidence.toFixed(1) + "%";
+        const bars = document.getElementById("proba-bars");
+        bars.innerHTML = "";
+        ["Dropout", "Enrolled", "Graduate"].forEach((cls) => {
+          const pct = probabilities[cls] ?? 0;
+          const c = classMap[cls]?.cls || "enrolled";
+          bars.innerHTML += `
+        <div class="proba-row">
+          <div class="proba-name">${cls}</div>
+          <div class="proba-track"><div class="proba-fill ${c}" style="width:0%" data-target="${pct}"></div></div>
+          <div class="proba-pct">${pct.toFixed(1)}%</div>
+        </div>`;
+        });
+        const panel = document.getElementById("result-panel");
+        panel.style.display = "block";
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          document.querySelectorAll(".proba-fill").forEach((el) => {
+            el.style.width = el.dataset.target + "%";
+          });
+        }, 100);
+      }
+
+      function resetForm() {
+        document.getElementById("predict-form").reset();
+        document.getElementById("result-panel").style.display = "none";
+        document.getElementById("error-box").style.display = "none";
+      }
+    </script>
+  </body>
+</html>

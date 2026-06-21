@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prediksi Status Akademik Mahasiswa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #e8ede6;
+      --bg2: #dfe6dc;
+      --surface: #eef2ec;
+      --surface2: #e4ebe1;
+      --border: #c8d4c4;
+      --border2: #b5c4b0;
+      --accent: #4a7c59;
+      --accent2: #5e9970;
+      --accent-light: #d4e6d0;
+      --accent-lighter: #e8f1e6;
+      --green: #2d7a4f;
+      --green-light: #c8e6d4;
+      --yellow: #b07d2e;
+      --yellow-light: #f0e2c0;
+      --red: #b84040;
+      --red-light: #f0d0d0;
+      --text: #253323;
+      --text2: #465c43;
+      --muted: #7a9178;
+      --heading: #1a2b18;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .header-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 0;
+    }
+    .logo-badge {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: var(--accent-light);
+      border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .header-text h1 { font-size: 1rem; font-weight: 600; color: var(--heading); line-height: 1.2; }
+    .header-text p  { font-size: .78rem; color: var(--muted); margin-top: 1px; }
+    .model-chip {
+      margin-left: auto;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: .72rem; font-weight: 600;
+      padding: .3rem .85rem; border-radius: 999px;
+      border: 1px solid var(--border2);
+      white-space: nowrap; letter-spacing: .02em;
+    }
+
+    /* ── Main ── */
+    main { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem 5rem; }
+
+    /* ── Page intro ── */
+    .section-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .45rem; display: flex; align-items: center; gap: .4rem;
+    }
+    .section-label::before {
+      content: ''; display: inline-block;
+      width: 14px; height: 2px; border-radius: 2px; background: var(--accent);
+    }
+    .section-title {
+      font-size: 1.5rem; font-weight: 700; color: var(--heading);
+      margin-bottom: .4rem; letter-spacing: -.02em;
+    }
+    .section-desc {
+      font-size: .875rem; color: var(--text2); line-height: 1.65; max-width: 580px;
+    }
+
+    /* ── Feature strip ── */
+    .feature-strip { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.75rem 0 2rem; }
+    .feat-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: .3rem .7rem;
+      font-size: .72rem; color: var(--text2);
+      display: flex; align-items: center; gap: .4rem;
+      transition: border-color .15s;
+    }
+    .feat-badge:hover { border-color: var(--border2); }
+    .feat-badge .rank {
+      background: var(--accent-light); color: var(--accent);
+      font-weight: 700; font-size: .62rem;
+      width: 18px; height: 18px; border-radius: 5px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ── Form card ── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent-light);
+      border-radius: 16px; padding: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-card-title {
+      font-size: .75rem; font-weight: 600; color: var(--text2);
+      text-transform: uppercase; letter-spacing: .1em;
+      margin-bottom: 1.25rem;
+      padding-bottom: .75rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .form-card-title span {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 6px; width: 26px; height: 26px;
+      display: flex; align-items: center; justify-content: center; font-size: .8rem;
+    }
+
+    /* ── Form grid ── */
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .col-span-2 { grid-column: span 2; }
+    .col-span-full { grid-column: 1 / -1; }
+
+    .field { display: flex; flex-direction: column; gap: .4rem; }
+    .field label {
+      font-size: .77rem; font-weight: 600; color: var(--text2);
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .rank-dot {
+      background: var(--accent-light); color: var(--accent);
+      font-weight: 700; font-size: .6rem;
+      width: 18px; height: 18px; border-radius: 5px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .field input[type="number"],
+    .field select {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .9rem; font-weight: 500;
+      padding: .7rem 1rem;
+      transition: border .15s, box-shadow .15s, background .15s; width: 100%;
+    }
+    .field select { cursor: pointer; }
+    .field input:hover, .field select:hover { border-color: var(--border2); background: var(--surface); }
+    .field input:focus, .field select:focus {
+      outline: none; border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(74,124,89,.15);
+    }
+    .field .hint { font-size: .7rem; color: var(--muted); margin-top: .05rem; line-height: 1.4; }
+
+    /* ── Submit area ── */
+    .submit-area {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .btn-predict {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .88rem; font-weight: 600;
+      padding: .8rem 2rem; cursor: pointer;
+      transition: background .15s, transform .1s, box-shadow .15s;
+      display: flex; align-items: center; gap: .5rem;
+      box-shadow: 0 2px 10px rgba(74,124,89,.3);
+    }
+    .btn-predict:hover { background: #3d6b4a; transform: translateY(-1px); box-shadow: 0 4px 18px rgba(74,124,89,.4); }
+    .btn-predict:active { transform: translateY(0); }
+    .btn-predict.loading { opacity: .75; pointer-events: none; }
+    .btn-reset {
+      background: none; border: 1px solid var(--border); color: var(--text2);
+      border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .86rem; font-weight: 500;
+      padding: .8rem 1.4rem; cursor: pointer;
+      transition: border .15s, color .15s, background .15s;
+    }
+    .btn-reset:hover { border-color: var(--border2); color: var(--text); background: var(--surface2); }
+    .submit-note {
+      margin-left: auto; font-size: .75rem; color: var(--muted);
+      text-align: right; line-height: 1.5;
+    }
+    .submit-note strong { color: var(--text2); display: block; }
+
+    .spinner {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.35); border-top-color: #fff;
+      animation: spin .65s linear infinite; display: none; flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Error ── */
+    .error-box {
+      background: var(--red-light); border: 1px solid #d4a0a0;
+      border-radius: 10px; padding: .85rem 1.1rem;
+      color: #7a2a2a; font-size: .84rem; display: none; margin-top: 1rem;
+    }
+
+    /* ── Result ── */
+    #result-panel { margin-top: 1.75rem; display: none; animation: fadeUp .35s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .result-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+    .result-header {
+      display: flex; align-items: center; gap: 1.25rem;
+      padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--border);
+    }
+    .result-icon {
+      width: 54px; height: 54px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .result-icon.dropout  { background: var(--red-light); border: 1px solid #d4a0a0; }
+    .result-icon.graduate { background: var(--green-light); border: 1px solid #a0cdb8; }
+    .result-icon.enrolled { background: var(--yellow-light); border: 1px solid #d4b87a; }
+    .result-label-sm { font-size: .7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .25rem; }
+    .result-value { font-size: 1.65rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+    .result-value.dropout  { color: var(--red); }
+    .result-value.graduate { color: var(--green); }
+    .result-value.enrolled { color: var(--yellow); }
+    .result-conf { margin-left: auto; text-align: right; }
+    .conf-label { font-size: .7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .25rem; }
+    .conf-value { font-size: 1.4rem; font-weight: 700; color: var(--heading); }
+    .result-body { padding: 1.5rem 1.75rem; }
+    .proba-title {
+      font-size: .7rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem;
+    }
+    .proba-bars { display: grid; gap: .75rem; }
+    .proba-row  { display: flex; align-items: center; gap: .85rem; }
+    .proba-name { font-size: .8rem; font-weight: 600; color: var(--text2); width: 88px; flex-shrink: 0; }
+    .proba-track {
+      flex: 1; height: 8px; border-radius: 6px;
+      background: var(--surface2); border: 1px solid var(--border); overflow: hidden;
+    }
+    .proba-fill  { height: 100%; border-radius: 6px; transition: width .75s cubic-bezier(.4,0,.2,1); }
+    .proba-fill.dropout  { background: var(--red); }
+    .proba-fill.graduate { background: var(--green); }
+    .proba-fill.enrolled { background: var(--yellow); }
+    .proba-pct { font-size: .8rem; font-weight: 600; color: var(--text); width: 46px; text-align: right; flex-shrink: 0; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: .3rem;
+      border-radius: 999px; padding: .25rem .75rem;
+      font-size: .72rem; font-weight: 600; margin-top: .4rem;
+    }
+    .status-pill.dropout  { background: var(--red-light); color: #7a2a2a; }
+    .status-pill.graduate { background: var(--green-light); color: #1a5235; }
+    .status-pill.enrolled { background: var(--yellow-light); color: #7a5010; }
+    .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    @media (max-width: 700px) {
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+      .col-span-2, .col-span-full { grid-column: span 1; }
+      .submit-area { flex-wrap: wrap; }
+      .submit-note { margin-left: 0; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-badge">🎓</div>
+    <div class="header-text">
+      <h1>Prediksi Performa Akademik Mahasiswa</h1>
+    </div>
+    <span class="model-chip">LightGBM</span>
+  </div>
+</header>
+
+<main>
+  <div style="margin-bottom:2rem;">
+    <div class="section-label">Implementasi Model</div>
+    <h2 class="section-title">Form Prediksi — Top 18 Fitur</h2>
+    <p class="section-desc">
+      Form ini menampilkan <strong>18 fitur paling berpengaruh</strong> berdasarkan
+      Feature Importance model LightGBM.
+    </p>
+  </div>
+
+  <!-- Feature strip — semua 18 fitur -->
+  <div class="feature-strip">
+    <div class="feat-badge"><span class="rank">1</span>Admission grade</div>
+    <div class="feat-badge"><span class="rank">2</span>Previous qualification (grade)</div>
+    <div class="feat-badge"><span class="rank">3</span>Curricular 2nd sem (grade)</div>
+    <div class="feat-badge"><span class="rank">4</span>Curricular 1st sem (grade)</div>
+    <div class="feat-badge"><span class="rank">5</span>Age at enrollment</div>
+    <div class="feat-badge"><span class="rank">6</span>Curricular 2nd sem (approved)</div>
+    <div class="feat-badge"><span class="rank">7</span>Unemployment rate</div>
+    <div class="feat-badge"><span class="rank">8</span>Inflation rate</div>
+    <div class="feat-badge"><span class="rank">9</span>GDP</div>
+    <div class="feat-badge"><span class="rank">10</span>Curricular 2nd sem (evaluations)</div>
+    <div class="feat-badge"><span class="rank">11</span>Curricular 1st sem (evaluations)</div>
+    <div class="feat-badge"><span class="rank">12</span>Curricular 1st sem (approved)</div>
+    <div class="feat-badge"><span class="rank">13</span>Application order</div>
+    <div class="feat-badge"><span class="rank">14</span>Curricular 2nd sem (enrolled)</div>
+    <div class="feat-badge"><span class="rank">15</span>Curricular 1st sem (enrolled)</div>
+    <div class="feat-badge"><span class="rank">16</span>Tuition fees up to date</div>
+    <div class="feat-badge"><span class="rank">17</span>Gender</div>
+    <div class="feat-badge"><span class="rank">18</span>Displaced</div>
+  </div>
+
+  <form id="predict-form">
+
+    <!-- SECTION 1: Nilai Akademik Awal -->
+    <div class="form-card">
+      <div class="form-card-title">Nilai Akademik Awal</div>
+      <div class="form-grid">
+        <div class="field">
+          <label><span class="rank-dot">1</span>Admission Grade</label>
+          <input type="number" name="Admission grade" placeholder="0 – 200" step="0.1" value="127.3" required/>
+          <span class="hint">Nilai saat diterima masuk perguruan tinggi (0–200)</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">2</span>Nilai Kualifikasi Sebelumnya</label>
+          <input type="number" name="Previous qualification (grade)" placeholder="0 – 200" step="0.1" value="122.0" required/>
+          <span class="hint">Nilai ijazah / kualifikasi terakhir sebelum masuk (0–200)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Performa Semester 1 -->
+    <div class="form-card">
+      <div class="form-card-title">Performa Semester 1</div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label><span class="rank-dot">4</span>Nilai Rata-rata Sem 1</label>
+          <input type="number" name="Curricular units 1st sem (grade)" placeholder="0 – 20" step="0.01" value="14.0" required/>
+          <span class="hint">Rata-rata nilai MK semester 1 (0–20)</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">12</span>MK Lulus Sem 1</label>
+          <input type="number" name="Curricular units 1st sem (approved)" placeholder="0 – 26" min="0" value="6" required/>
+          <span class="hint">Jumlah mata kuliah semester 1 yang lulus</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">11</span>MK Evaluasi Sem 1</label>
+          <input type="number" name="Curricular units 1st sem (evaluations)" placeholder="0 – 26" min="0" value="6" required/>
+          <span class="hint">Jumlah MK semester 1 yang diikuti ujiannya</span>
+        </div>
+        <div class="field col-span-full">
+          <label><span class="rank-dot">15</span>MK Diambil Sem 1</label>
+          <input type="number" name="Curricular units 1st sem (enrolled)" placeholder="0 – 26" min="0" value="6" required/>
+          <span class="hint">Jumlah mata kuliah yang didaftarkan di semester 1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: Performa Semester 2 -->
+    <div class="form-card">
+      <div class="form-card-title">Performa Semester 2</div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label><span class="rank-dot">3</span>Nilai Rata-rata Sem 2</label>
+          <input type="number" name="Curricular units 2nd sem (grade)" placeholder="0 – 20" step="0.01" value="13.67" required/>
+          <span class="hint">Rata-rata nilai MK semester 2 (0–20)</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">6</span>MK Lulus Sem 2</label>
+          <input type="number" name="Curricular units 2nd sem (approved)" placeholder="0 – 23" min="0" value="6" required/>
+          <span class="hint">Jumlah mata kuliah semester 2 yang lulus</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">10</span>MK Evaluasi Sem 2</label>
+          <input type="number" name="Curricular units 2nd sem (evaluations)" placeholder="0 – 23" min="0" value="6" required/>
+          <span class="hint">Jumlah MK semester 2 yang diikuti ujiannya</span>
+        </div>
+        <div class="field col-span-full">
+          <label><span class="rank-dot">14</span>MK Diambil Sem 2</label>
+          <input type="number" name="Curricular units 2nd sem (enrolled)" placeholder="0 – 23" min="0" value="6" required/>
+          <span class="hint">Jumlah mata kuliah yang didaftarkan di semester 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Data Pribadi Mahasiswa -->
+    <div class="form-card">
+      <div class="form-card-title">Data Pribadi Mahasiswa</div>
+      <div class="form-grid">
+        <div class="field">
+          <label><span class="rank-dot">5</span>Usia saat Mendaftar</label>
+          <input type="number" name="Age at enrollment" placeholder="Contoh: 20" min="15" max="70" value="20" required/>
+          <span class="hint">Usia mahasiswa saat pertama kali mendaftar kuliah</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">13</span>Urutan Pilihan Jurusan</label>
+          <input type="number" name="Application order" placeholder="1 – 9" min="0" max="9" value="1" required/>
+          <span class="hint">Urutan pilihan jurusan saat mendaftar (1-9) (1 = pilihan utama)</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">16</span>SPP Lancar</label>
+          <select name="Tuition fees up to date" required>
+            <option value="1" selected>Ya — SPP Lancar</option>
+            <option value="0">Tidak — SPP Menunggak</option>
+          </select>
+          <span class="hint">Apakah pembayaran uang kuliah tepat waktu?</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">17</span>Jenis Kelamin</label>
+          <select name="Gender" required>
+            <option value="1">Laki-laki</option>
+            <option value="0" selected>Perempuan</option>
+          </select>
+          <span class="hint">Jenis kelamin mahasiswa</span>
+        </div>
+        <div class="field col-span-full">
+          <label><span class="rank-dot">18</span>Mahasiswa Perantau (Displaced)</label>
+          <select name="Displaced" required>
+            <option value="0" selected>Tidak — Bukan Perantau</option>
+            <option value="1">Ya — Mahasiswa Perantau</option>
+          </select>
+          <span class="hint">Apakah mahasiswa berasal dari luar daerah asal?</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: Indikator Ekonomi Makro -->
+    <div class="form-card" style="margin-bottom:1.5rem;">
+      <div class="form-card-title">Indikator Ekonomi Makro</div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label><span class="rank-dot">7</span>Unemployment Rate (%)</label>
+          <input type="number" name="Unemployment rate" placeholder="Contoh: 10.8" step="0.1" value="10.8" required/>
+          <span class="hint">Tingkat pengangguran nasional saat mahasiswa terdaftar</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">8</span>Inflation Rate (%)</label>
+          <input type="number" name="Inflation rate" placeholder="Contoh: 1.4" step="0.1" value="1.4" required/>
+          <span class="hint">Tingkat inflasi nasional pada periode tersebut</span>
+        </div>
+        <div class="field">
+          <label><span class="rank-dot">9</span>GDP Growth</label>
+          <input type="number" name="GDP" placeholder="Contoh: 1.74" step="0.01" value="1.74" required/>
+          <span class="hint">Pertumbuhan ekonomi (GDP) pada periode tersebut</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-area">
+      <button type="submit" class="btn-predict" id="btn-submit">
+        <span id="btn-text">Prediksi Sekarang</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+      <button type="button" class="btn-reset" onclick="resetForm()">↺ Reset Form</button>
+      <div class="submit-note">
+        <strong>Model: LightGBM</strong>
+        Top 18 Feature Importance
+      </div>
+    </div>
+
+    <div class="error-box" id="error-box"></div>
+  </form>
+
+  <!-- Result Panel -->
+  <div id="result-panel">
+    <div class="result-card">
+      <div class="result-header">
+        <div class="result-icon" id="res-icon"></div>
+        <div>
+          <div class="result-label-sm">Status Prediksi</div>
+          <div class="result-value" id="res-label"></div>
+          <div class="status-pill" id="res-pill"></div>
+        </div>
+        <div class="result-conf">
+          <div class="conf-label">Confidence</div>
+          <div class="conf-value" id="res-conf"></div>
+        </div>
+      </div>
+      <div class="result-body">
+        <div class="proba-title">Distribusi Probabilitas per Kelas</div>
+        <div class="proba-bars" id="proba-bars"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const classMap = {
+    'Dropout':  { cls:'dropout',  emoji:'⚠️', label:'Berisiko Dropout' },
+    'Graduate': { cls:'graduate', emoji:'🎓', label:'Lulus' },
+    'Enrolled': { cls:'enrolled', emoji:'📘', label:'Masih Aktif' },
+  };
+
+  document.getElementById('predict-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn     = document.getElementById('btn-submit');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.getElementById('btn-text');
+    const errBox  = document.getElementById('error-box');
+    btn.classList.add('loading');
+    spinner.style.display = 'block';
+    btnText.textContent = 'Memproses...';
+    errBox.style.display = 'none';
+    document.getElementById('result-panel').style.display = 'none';
+
+    const formData = new FormData(e.target);
+    const data = {};
+    for (let [k, v] of formData.entries()) {
+      data[k] = parseFloat(v);
+    }
+
+    try {
+      const res  = await fetch('/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.error);
+      renderResult(json);
+    } catch(err) {
+      errBox.textContent = '❌ Error: ' + err.message;
+      errBox.style.display = 'block';
+    } finally {
+      btn.classList.remove('loading');
+      spinner.style.display = 'none';
+      btnText.textContent = '🔍 Prediksi Sekarang';
+    }
+  });
+
+  function renderResult({ prediction, probabilities, confidence }) {
+    const info = classMap[prediction] || { cls:'enrolled', emoji:'📊', label: prediction };
+    document.getElementById('res-icon').className = `result-icon ${info.cls}`;
+    document.getElementById('res-icon').textContent = info.emoji;
+    const resLabel = document.getElementById('res-label');
+    resLabel.className = `result-value ${info.cls}`;
+    resLabel.textContent = prediction;
+    const pill = document.getElementById('res-pill');
+    pill.className = `status-pill ${info.cls}`;
+    pill.textContent = info.label;
+    document.getElementById('res-conf').textContent = confidence.toFixed(1) + '%';
+    const bars = document.getElementById('proba-bars');
+    bars.innerHTML = '';
+    ['Dropout','Enrolled','Graduate'].forEach(cls => {
+      const pct = probabilities[cls] ?? 0;
+      const c   = classMap[cls]?.cls || 'enrolled';
+      bars.innerHTML += `
+        <div class="proba-row">
+          <div class="proba-name">${cls}</div>
+          <div class="proba-track"><div class="proba-fill ${c}" style="width:0%" data-target="${pct}"></div></div>
+          <div class="proba-pct">${pct.toFixed(1)}%</div>
+        </div>`;
+    });
+    const panel = document.getElementById('result-panel');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior:'smooth', block:'start' });
+    setTimeout(() => {
+      document.querySelectorAll('.proba-fill').forEach(el => {
+        el.style.width = el.dataset.target + '%';
+      });
+    }, 100);
+  }
+
+  function resetForm() {
+    document.getElementById('predict-form').reset();
+    document.getElementById('result-panel').style.display = 'none';
+    document.getElementById('error-box').style.display = 'none';
+  }
+</script>
+</body>
+</html>
